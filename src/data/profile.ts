@@ -69,9 +69,9 @@ export const education: TimelineEntry[] = [
   {
     from: '2017-09',
     to: '2019-06',
-    org: { zh: '同济大学', en: 'Tongji University' },
+    org: { zh: '同济大学（联合培养）', en: 'Tongji University (joint program)' },
     unit: { zh: '生命科学与技术学院', en: 'School of Life Sciences and Technology' },
-    role: { zh: '生物技术 学士（联合培养）', en: 'BSc in Biotechnology (joint program)' },
+    role: { zh: '生物技术 学士', en: 'BSc in Biotechnology' },
   },
   {
     from: '2015-09',

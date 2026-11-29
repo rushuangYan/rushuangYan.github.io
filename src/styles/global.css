@@ -220,16 +220,16 @@ hr {
   inset: 0;
   background: url('/images/bg-next-complex.png') no-repeat right 0 top 4%;
   background-size: min(38%, 480px);
-  opacity: 0.22;
-  filter: saturate(0.75);
+  opacity: 0.32;
+  filter: saturate(1.05);
   -webkit-mask-image: linear-gradient(90deg, transparent 6%, #000 58%);
   mask-image: linear-gradient(90deg, transparent 6%, #000 58%);
   pointer-events: none;
 }
 
 [data-theme='dark'] .hero-home::before {
-  opacity: 0.3;
-  filter: saturate(0.6) brightness(0.9);
+  opacity: 0.42;
+  filter: saturate(0.95) brightness(1.05);
 }
 
 .hero-inner {
@@ -295,22 +295,23 @@ hr {
   position: absolute;
   inset: 0;
   background: url('/images/bg-transposon.png') no-repeat right 0 center;
-  background-size: min(30%, 340px);
-  opacity: 0.16;
+  background-size: min(38%, 480px);
+  opacity: 0.3;
+  filter: saturate(1.05);
   -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000 75%);
   mask-image: linear-gradient(90deg, transparent 35%, #000 75%);
   pointer-events: none;
 }
 
 [data-theme='dark'] .intro::before {
-  opacity: 0.24;
+  opacity: 0.4;
 }
 
 .intro-text {
   font-family: var(--serif);
   font-size: 1.06rem;
   line-height: 1.85;
-  max-width: 34rem;
+  max-width: 30rem;
 }
 
 .interest-row {
