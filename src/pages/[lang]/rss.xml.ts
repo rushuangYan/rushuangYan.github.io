@@ -11,6 +11,7 @@ export async function GET({ params, site }: { params: { lang: string }; site: UR
 
   const base = site ?? new URL('https://rushuangyan.github.io')
   const home = new URL(`/${lang}/`, base).href
+  const channelTitle = lang === 'zh' ? '随笔 · 颜如霜' : 'Writing · Rushuang Yan'
 
   const items = posts
     .map((post) => {
@@ -29,7 +30,7 @@ export async function GET({ params, site }: { params: { lang: string }; site: UR
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>${escapeXml(home)}</title>
+    <title>${escapeXml(channelTitle)}</title>
     <link>${home}</link>
     <description>${lang === 'zh' ? '颜如霜的随笔' : 'Writing by Rushuang Yan'}</description>
     <language>${lang === 'zh' ? 'zh-CN' : 'en'}</language>
