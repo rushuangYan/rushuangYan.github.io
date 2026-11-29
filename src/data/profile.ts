@@ -38,11 +38,11 @@ export const profile = {
   },
   bio: {
     zh: [
-      '颜如霜，同济大学博士后，现于高绍荣院士、高亚威教授团队，长期聚焦 RNA 调控在配子发生及早期胚胎发育中的功能研究。',
+      '长期聚焦 RNA 调控在配子发生及早期胚胎发育中的功能研究。',
       '前期工作系统解析了精子发生中 NEXT 复合物成员 ZCCHC8 介导的 LINE1 转座子沉默新机制，并揭示了 NEXT 复合物缺失导致卵母细胞减数分裂阻滞的分子机制。在微量组学技术开发方面，参与绘制了早期胚胎发育的 m6A 动态图谱，开发了适配胚胎与单细胞的新生转录本检测技术 scTL-seq，并据此解析了小鼠胚胎发育中转座子介导基因组激活的新模型。代表性成果发表于 National Science Review、Nature Communications 等期刊。',
     ],
     en: [
-      'Rushuang Yan is a postdoctoral researcher at Tongji University, working with Prof. Shaorong Gao and Prof. Yawei Gao on how RNA regulation shapes gametogenesis and early embryonic development.',
+      'Her research focuses on how RNA regulation shapes gametogenesis and early embryonic development.',
       'Her previous work dissected a new mechanism by which ZCCHC8, a core factor of the NEXT complex, silences LINE1 retrotransposons during spermatogenesis, and revealed how loss of the NEXT complex blocks oocyte meiotic progression. On the technology side, she contributed to mapping m6A dynamics during early embryogenesis and developed scTL-seq, a nascent-transcript sequencing method for embryos and single cells, which uncovered a retrotransposon-driven model of zygotic genome activation in mice. Her work has appeared in National Science Review and Nature Communications.',
     ],
   },

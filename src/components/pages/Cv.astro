@@ -26,18 +26,21 @@ const title = lang === 'zh' ? `简历 · ${profile.name.zh}` : `CV · ${profile.
 >
   <div class="container">
     <div class="cv-header" style="padding-top:3rem">
-      <h1>{profile.name[lang]}</h1>
-      <div class="cv-sub">{profile.title[lang]} · {profile.affiliation[lang]}</div>
-      <div class="cv-contact">
-        <a href={`mailto:${profile.email}`}>{profile.email}</a>
-        {links.filter((l) => typeof l.label === 'string').map((l) => (
-          <> · <a href={l.href} rel="noopener">{l.label}</a></>
-        ))}
+      <div class="cv-head-text">
+        <h1>{profile.name[lang]}</h1>
+        <div class="cv-sub">{profile.title[lang]} · {profile.affiliation[lang]}</div>
+        <div class="cv-contact">
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          {links.filter((l) => typeof l.label === 'string').map((l) => (
+            <> · <a href={l.href} rel="noopener">{l.label}</a></>
+          ))}
+        </div>
+        <div class="cv-actions">
+          <button class="button" type="button" onclick="window.print()">{t.labels.print}</button>
+          <a class="button" href={`${prefix}/publications/`}>{t.sections.allPublications}</a>
+        </div>
       </div>
-      <div class="cv-actions">
-        <button class="button" type="button" onclick="window.print()">{t.labels.print}</button>
-        <a class="button" href={`${prefix}/publications/`}>{t.sections.allPublications}</a>
-      </div>
+      <img class="cv-photo" src="/images/portrait.jpg" alt={lang === 'zh' ? '颜如霜' : 'Rushuang Yan'} width="160" height="200" />
     </div>
 
     <section class="section">
