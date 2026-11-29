@@ -6,9 +6,10 @@ import { citation } from '../data/publications'
 interface Props {
   pub: Publication
   lang: Lang
+  showFigure?: boolean
 }
 
-const { pub, lang } = Astro.props
+const { pub, lang, showFigure = true } = Astro.props
 const t = ui[lang]
 ---
 
@@ -29,4 +30,11 @@ const t = ui[lang]
     {pub.coFirst && <span class="badge badge-accent">{pub.note?.[lang] ?? t.labels.coFirst}</span>}
     <a href={`https://doi.org/${pub.doi}`} rel="noopener">DOI {pub.doi}</a>
   </div>
+
+  {showFigure && pub.figure && (
+    <figure class="pub-figure">
+      <img src={pub.figure} alt={pub.figureAlt?.[lang] ?? pub.title} loading="lazy" />
+      {pub.figureAlt && <figcaption>{pub.figureAlt[lang]}</figcaption>}
+    </figure>
+  )}
 </article>

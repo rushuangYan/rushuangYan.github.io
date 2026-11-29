@@ -11,16 +11,20 @@
 ```
 src/
   data/profile.ts        个人简介、经历、基金与荣誉（改这里即可，页面自动更新）
-  data/publications.ts   论文列表（DOI 已用 Crossref 核对）
+  data/publications.ts   论文列表（DOI 已用 Crossref 核对，含机制图路径）
   data/i18n.ts           界面文案（中/英）
   content/blog/zh/*.md   中文文章
   content/blog/en/*.md   英文文章（与中文同名，成对出现）
-  pages/[lang]/…         各语言页面，由 [lang] 参数生成 zh / en 两套
+  components/pages/…     页面主体（Home / Cv / Publications / BlogIndex / BlogPost）
+  pages/…                中文路由在根路径（/、/cv/、/publications/、/blog/）
+  pages/en/…             英文路由（/en/、/en/cv/ …）
   layouts/Base.astro     页面骨架（标题、canonical、hreflang、主题切换）
-  components/…           页头、页脚、论文条目
   styles/global.css      全部样式（含深色模式与打印样式）
+public/images/           头像、两张背景图、四张论文机制图
 .github/workflows/deploy.yml  推 main 自动构建并发布到 Pages
 ```
+
+URL 结构：中文是默认语言，直接占根路径；英文统一在 `/en/` 下。两套页面用同一组组件渲染，改一处两版同时生效。
 
 ## 更新内容
 
@@ -39,9 +43,11 @@ tags: [随笔]
 正文用 Markdown 写。
 ```
 
-### 2. 更新简历
+### 2. 更新简历与首页
 
 改 `src/data/profile.ts`：`bio`（个人简介段落）、`positions`、`education`、`grants`、`interests`。中英文都要填，缺一边会显示空白。
+
+首页开头那段研究介绍写在 `src/components/pages/Home.astro` 的 `intro` 数组里（中英各一段），改完即生效。
 
 ### 3. 新增论文
 
@@ -88,8 +94,8 @@ git config --global --unset https.proxy
 
 - 公开页面只放同济邮箱 `yanrushuang@tongji.edu.cn`，不放手机号与住址。
 - 简历 PDF / Word 原文不入库（`.gitignore` 已排除）。
-- 论文只放 DOI 与期刊链接；`license` 为 `null` 的（Nature Cell Biology 2022）不放出版社 PDF。
-- 若要放 OA PDF，放在 `public/papers/` 下，并在 `publications.ts` 加 `pdf` 字段。
+- 论文只放 DOI 与期刊链接，不放 PDF 文件（`license` 字段保留，供以后决定是否托管 OA 版）。
+- 论文机制图放在 `public/images/figures/`，路径写在 `publications.ts` 的 `figure` 字段。
 
 ## 待补充
 

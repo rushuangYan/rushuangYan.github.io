@@ -19,6 +19,9 @@ export interface Publication {
   license?: 'CC BY 4.0' | 'CC BY-NC-ND 4.0' | null
   /** 亲笔标注的备注，例如“共同第一作者” */
   note?: { zh: string; en: string }
+  /** 论文机制图（public/images/figures 下） */
+  figure?: string
+  figureAlt?: { zh: string; en: string }
 }
 
 export const publications: Publication[] = [
@@ -40,6 +43,11 @@ export const publications: Publication[] = [
     highlight: 'Yan R',
     license: 'CC BY-NC-ND 4.0',
     note: { zh: '共同第一作者', en: 'Co-first author' },
+    figure: '/images/figures/2026-nc.webp',
+    figureAlt: {
+      zh: '单细胞 TimeLapse-seq 揭示 MTA 在受精卵基因组激活中的作用',
+      en: 'Single-cell TimeLapse-seq reveals MTA in zygotic genome activation',
+    },
   },
   {
     id: 'nsr-2024',
@@ -59,6 +67,11 @@ export const publications: Publication[] = [
     coFirst: ['Yan R', 'Qi M', 'Zhang P'],
     license: 'CC BY 4.0',
     note: { zh: '共同第一作者（排名第一）', en: 'Co-first author (first in order)' },
+    figure: '/images/figures/2024-nsr.webp',
+    figureAlt: {
+      zh: 'ZCCHC8 介导 LINE1 转座子沉默的机制模型',
+      en: 'Model of ZCCHC8-mediated LINE1 silencing',
+    },
   },
   {
     id: 'ncb-2022',
@@ -77,6 +90,11 @@ export const publications: Publication[] = [
     impactFactor: 17.3,
     highlight: 'Yan R',
     license: null,
+    figure: '/images/figures/2022-ncb.webp',
+    figureAlt: {
+      zh: 'm6A 调控母源 RNA 的维持与降解',
+      en: 'm6A regulates maternal RNA maintenance and decay',
+    },
   },
   {
     id: 'cell-reports-2019',
@@ -95,6 +113,11 @@ export const publications: Publication[] = [
     impactFactor: 7.5,
     highlight: 'Yan R',
     license: 'CC BY 4.0',
+    figure: '/images/figures/2019-cr.webp',
+    figureAlt: {
+      zh: 'Zcchc8 调控早期胚胎与胚胎干细胞中 LINE1 RNA 的降解',
+      en: 'Zcchc8 regulates LINE1 RNA degradation in early embryos and ES cells',
+    },
   },
 ]
 

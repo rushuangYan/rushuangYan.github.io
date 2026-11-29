@@ -1,0 +1,16 @@
+---
+import BlogPost from '../../components/pages/BlogPost.astro'
+import { getCollection } from 'astro:content'
+
+export async function getStaticPaths() {
+  const entries = await getCollection('blog', ({ id, data }) => !data.draft && id.startsWith('zh/'))
+  return entries.map((entry) => ({
+    params: { slug: entry.id.replace(/^zh\//, '') },
+    props: { entry },
+  }))
+}
+
+const { entry } = Astro.props
+---
+
+<BlogPost entry={entry} lang="zh" />

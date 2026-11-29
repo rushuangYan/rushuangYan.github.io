@@ -7,26 +7,28 @@ interface Props {
   path?: string
 }
 
-const { lang, path = '' } = Astro.props
+const { lang, path = '/' } = Astro.props
 const t = ui[lang]
 const other: Lang = lang === 'zh' ? 'en' : 'zh'
+const prefix = lang === 'zh' ? '' : '/en'
+const otherPrefix = other === 'zh' ? '' : '/en'
 const norm = path.replace(/^\/+|\/+$/g, '')
 
 const items = [
-  { key: 'home', href: `/${lang}/`, match: '' },
-  { key: 'cv', href: `/${lang}/cv/`, match: 'cv' },
-  { key: 'publications', href: `/${lang}/publications/`, match: 'publications' },
-  { key: 'blog', href: `/${lang}/blog/`, match: 'blog' },
+  { key: 'home', href: `${prefix}/`, match: '' },
+  { key: 'cv', href: `${prefix}/cv/`, match: 'cv' },
+  { key: 'publications', href: `${prefix}/publications/`, match: 'publications' },
+  { key: 'blog', href: `${prefix}/blog/`, match: 'blog' },
 ] as const
 
-const switchHref = `/${other}${path.startsWith('/') ? path : `/${path}`}`
+const switchHref = `${otherPrefix}${path}`
 ---
 
 <header class="site-header">
   <div class="container">
-    <a class="brand" href={`/${lang}/`} aria-label={t.nav.home}>
+    <a class="brand" href={`${prefix}/`} aria-label={t.nav.home}>
       <span class="brand-name">{profile.name[lang]}</span>
-      <span class="brand-latin">{profile.name.en}</span>
+      <span class="brand-latin">{lang === 'zh' ? profile.name.en : profile.name.zh}</span>
     </a>
 
     <nav class="nav" aria-label={t.nav.home}>

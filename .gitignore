@@ -11,3 +11,4 @@ dist/
 !public/**/*.pdf
 .tools/
 .pnpm-store/
+02.photo/

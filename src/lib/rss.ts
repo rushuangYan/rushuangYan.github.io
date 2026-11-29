@@ -1,22 +1,27 @@
 import { getCollection } from 'astro:content'
 
-export async function getStaticPaths() {
-  return [{ params: { lang: 'zh' } }, { params: { lang: 'en' } }]
+function escapeXml(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;')
 }
 
-export async function GET({ params, site }: { params: { lang: string }; site: URL | undefined }) {
-  const lang = params.lang
+export async function buildRss(lang: 'zh' | 'en', site: URL | undefined): Promise<Response> {
   const posts = (await getCollection('blog', ({ id, data }) => !data.draft && id.startsWith(`${lang}/`)))
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
 
   const base = site ?? new URL('https://rushuangyan.github.io')
-  const home = new URL(`/${lang}/`, base).href
+  const prefix = lang === 'zh' ? '' : '/en'
+  const home = new URL(`${prefix}/`, base).href
   const channelTitle = lang === 'zh' ? '随笔 · 颜如霜' : 'Writing · Rushuang Yan'
 
   const items = posts
     .map((post) => {
       const slug = post.id.replace(`${lang}/`, '')
-      const url = new URL(`/${lang}/blog/${slug}/`, base).href
+      const url = new URL(`${prefix}/blog/${slug}/`, base).href
       return `    <item>
       <title>${escapeXml(post.data.title)}</title>
       <link>${url}</link>
@@ -41,13 +46,4 @@ ${items}
   return new Response(xml, {
     headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' },
   })
-}
-
-function escapeXml(value: string): string {
-  return value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&apos;')
 }

@@ -8,16 +8,19 @@ interface Props {
   lang: Lang
   title: string
   description?: string
+  /** 语言内部路径，始终以 / 开头，例如 "/"、"/cv/"、"/blog/welcome/" */
   path?: string
   noIndex?: boolean
 }
 
-const { lang, title, description, path = '', noIndex = false } = Astro.props
+const { lang, title, description, path = '/', noIndex = false } = Astro.props
 const t = ui[lang]
 const other: Lang = lang === 'zh' ? 'en' : 'zh'
 const site = Astro.site ?? new URL('https://rushuangyan.github.io')
-const canonical = new URL(`/${lang}${path}`, site)
-const alternate = new URL(`/${other}${path}`, site)
+const prefix = lang === 'zh' ? '' : '/en'
+const otherPrefix = other === 'zh' ? '' : '/en'
+const canonical = new URL(`${prefix}${path}`, site)
+const alternate = new URL(`${otherPrefix}${path}`, site)
 const desc = description || t.siteDescription
 ---
 
@@ -32,14 +35,15 @@ const desc = description || t.siteDescription
     <link rel="canonical" href={canonical.href} />
     <link rel="alternate" hreflang={t.htmlLang} href={canonical.href} />
     <link rel="alternate" hreflang={ui[other].htmlLang} href={alternate.href} />
-    <link rel="alternate" hreflang="x-default" href={new URL(`/zh${path}`, site).href} />
+    <link rel="alternate" hreflang="x-default" href={canonical.href} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate" type="application/rss+xml" title={`RSS · ${lang}`} href={`/${lang}/rss.xml`} />
+    <link rel="alternate" type="application/rss+xml" title={`RSS · ${lang}`} href={`${prefix}/rss.xml`} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:site_name" content={t.siteTitle} />
+    <meta property="og:image" content={new URL('/images/portrait.jpg', site).href} />
     <meta name="twitter:card" content="summary" />
     <script is:inline>
       (() => {
@@ -54,7 +58,7 @@ const desc = description || t.siteDescription
   <body>
     <a class="skip" href="#main">{t.skip}</a>
     <Header lang={lang} path={path} />
-    <main id="main" class="container">
+    <main id="main">
       <slot />
     </main>
     <Footer lang={lang} />

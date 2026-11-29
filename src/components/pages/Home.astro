@@ -1,0 +1,122 @@
+---
+import Base from '../../layouts/Base.astro'
+import Publication from '../Publication.astro'
+import { ui, type Lang } from '../../data/i18n'
+import { profile } from '../../data/profile'
+import { publications } from '../../data/publications'
+import { getCollection } from 'astro:content'
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const t = ui[lang]
+const prefix = lang === 'zh' ? '' : '/en'
+
+const posts = (await getCollection('blog', ({ id, data }) => !data.draft && id.startsWith(`${lang}/`)))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 2)
+
+const selected = publications.slice(0, 3)
+
+const dateFormat = new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+})
+
+const hero = lang === 'zh'
+  ? {
+      eyebrow: '博士后 · 同济大学',
+      lead: 'RNA 不只是信息传递的中介，',
+      leadAccent: '也是基因组调控的执行者。',
+      sub: '研究 RNA 的转录后调控与转座子的功能，以生殖细胞和早期胚胎为研究材料。',
+    }
+  : {
+      eyebrow: 'Postdoctoral Researcher · Tongji University',
+      lead: 'RNA is more than an intermediary for information transfer —',
+      leadAccent: 'it is an executor of genome regulation.',
+      sub: 'Post-transcriptional regulation of RNA and the function of transposons, studied in germ cells and early embryos.',
+    }
+
+const intro = lang === 'zh'
+  ? [
+      'RNA 是中心法则的桥梁，但它并不只是信息传递的中介——RNA 本身还承担广泛的调控功能。基因组被普遍转录，大量非编码 RNA（包括转座子来源的 RNA）参与到不同层级的调控之中。',
+      '我的研究兴趣正落在这两件事的交汇处：RNA 的转录后调控，以及转座子的功能。所用的主要材料是生殖细胞与早期胚胎。',
+    ]
+  : [
+      'RNA is the bridge of the central dogma, but it is not merely an intermediary for information transfer: RNA itself carries out a wide range of regulatory functions. The genome is pervasively transcribed, and a large fraction of noncoding RNAs — including transposon-derived RNAs — take part in regulation at multiple levels.',
+      'My work sits at the intersection of these two questions: post-transcriptional regulation of RNA, and the function of transposons — studied mainly in germ cells and early embryos.',
+    ]
+---
+
+<Base
+  lang={lang}
+  title={t.siteTitle}
+  path="/"
+  description={lang === 'zh'
+    ? '颜如霜，同济大学博士后，研究 RNA 的转录后调控与转座子功能，以生殖细胞和早期胚胎为材料。'
+    : 'Rushuang Yan, postdoctoral researcher at Tongji University, studies post-transcriptional RNA regulation and transposon function in germ cells and early embryos.'}
+>
+  <section class="hero hero-home">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">{hero.eyebrow}</p>
+        <h1>{profile.name[lang]}</h1>
+        <p class="lead">
+          {hero.lead}<span class="lead-accent">{hero.leadAccent}</span>
+        </p>
+        <p class="hero-sub">{hero.sub}</p>
+        <div class="hero-links">
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a href={`${prefix}/cv/`}>{t.nav.cv}</a>
+          <a href={`${prefix}/publications/`}>{t.nav.publications}</a>
+          <a href="https://github.com/rushuangYan" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="/images/portrait.jpg" alt={lang === 'zh' ? '颜如霜' : 'Rushuang Yan'} width="900" height="1125" />
+      </div>
+    </div>
+  </section>
+
+  <section class="intro container">
+    <div class="intro-text prose">
+      {intro.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <ul class="interest-row">
+      {profile.interests[lang].map((item) => <li>{item}</li>)}
+    </ul>
+  </section>
+
+  <section class="band band-transposon">
+    <div class="container">
+      <h2 class="section-label">{t.sections.selected}</h2>
+      {selected.map((pub) => <Publication pub={pub} lang={lang} showFigure={false} />)}
+      <p class="small" style="margin-top:1.2rem">
+        <a href={`${prefix}/publications/`}>{t.sections.allPublications} →</a>
+      </p>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="container section">
+      <h2 class="section-label">{t.sections.recent}</h2>
+      <ul class="post-list">
+        {posts.map((post) => (
+          <li class="post-item">
+            <div class="post-date">{dateFormat.format(post.data.date)}</div>
+            <h3 class="post-title">
+              <a href={`${prefix}/blog/${post.id.replace(`${lang}/`, '')}/`}>{post.data.title}</a>
+            </h3>
+            {post.data.description && <p class="post-desc">{post.data.description}</p>}
+          </li>
+        ))}
+      </ul>
+      <p class="small" style="margin-top:1.2rem">
+        <a href={`${prefix}/blog/`}>{t.labels.allPosts} →</a>
+      </p>
+    </section>
+  )}
+</Base>
