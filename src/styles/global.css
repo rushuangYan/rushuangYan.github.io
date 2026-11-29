@@ -214,26 +214,32 @@ hr {
   overflow: hidden;
 }
 
-.hero-home::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('/images/bg-next-complex.png') no-repeat right 0 top 2%;
-  background-size: 660px;
-  opacity: 0.32;
-  filter: saturate(1.05);
-  -webkit-mask-image: linear-gradient(90deg, transparent 6%, #000 58%);
-  mask-image: linear-gradient(90deg, transparent 6%, #000 58%);
-  pointer-events: none;
+.hero-inner {
+  position: relative;
 }
 
-[data-theme='dark'] .hero-home::before {
+.hero-art {
+  position: absolute;
+  left: 300px;
+  top: 0.25rem;
+  width: 600px;
+  max-width: none;
+  height: auto;
+  opacity: 0.32;
+  filter: saturate(1.05);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+[data-theme='dark'] .hero-art {
   opacity: 0.42;
   filter: saturate(0.95) brightness(1.05);
 }
 
-.hero-inner {
+.hero-copy {
   position: relative;
+  z-index: 1;
 }
 
 .hero-copy {
@@ -821,8 +827,9 @@ article.post header h1 {
 }
 
 @media (max-width: 1180px) {
-  .hero-home::before {
-    background-size: min(44%, 480px);
+  .hero-art {
+    left: 320px;
+    width: 520px;
   }
 }
 
@@ -831,10 +838,8 @@ article.post header h1 {
     padding: 3rem 0 2rem;
   }
 
-  .hero-home::before {
-    background-size: min(52%, 300px);
-    background-position: right 0 top 1rem;
-    opacity: 0.14;
+  .hero-art {
+    display: none;
   }
 
   .intro::before {
