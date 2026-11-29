@@ -68,7 +68,16 @@ export ASTRO_TELEMETRY_DISABLED=1
 
 推到 `main` 后 GitHub Actions 自动构建，Pages 需要设置为 **Source: GitHub Actions**（已通过 API 开通）。
 
-本机直连 github.com 不通，已给 git 配了代理 `http://127.0.0.1:7890`；**代理软件（Clash 等）关掉时 push 会失败**。若长期不用代理，可执行：
+本机直连 github.com 不通，需要走本机代理（Clash / Mihomo 默认 7890 端口）。仓库根目录的 `scripts/env.sh` 就是这三行环境变量：
+
+```bash
+source scripts/env.sh
+# 即 export https_proxy=http://127.0.0.1:7890
+#    export http_proxy=http://127.0.0.1:7890
+#    export all_proxy=socks5://127.0.0.1:7890
+```
+
+git 的全局配置里也写了 `http.proxy = http://127.0.0.1:7890`，所以**代理软件关掉时 push 会失败**；长期不用代理可执行：
 
 ```bash
 git config --global --unset http.proxy
@@ -84,5 +93,5 @@ git config --global --unset https.proxy
 
 ## 待补充
 
-- 简历原文中“2028-07 至今”一行单位为空，暂未收录；确认后加到 `positions`。
+- 简历原文中「2028-07 至今」是未来的工作单位，按作者要求暂不写入；确定后加到 `positions`。
 - 可补 Google Scholar / ORCID 链接（目前未提供，未编造）。
