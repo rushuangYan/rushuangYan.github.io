@@ -220,7 +220,7 @@ hr {
 
 .hero-art {
   position: absolute;
-  left: 310px;
+  left: 380px;
   top: 0.5rem;
   width: 480px;
   max-width: none;
@@ -828,7 +828,7 @@ article.post header h1 {
 
 @media (max-width: 1180px) {
   .hero-art {
-    left: 320px;
+    left: 360px;
     width: 480px;
   }
 }
