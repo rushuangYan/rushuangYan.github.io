@@ -234,6 +234,9 @@ hr {
 
 .hero-inner {
   position: relative;
+}
+
+.hero-copy {
   max-width: 32rem;
 }
 
