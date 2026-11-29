@@ -64,9 +64,7 @@ export const publications: Publication[] = [
     doi: '10.1093/nsr/nwae407',
     impactFactor: 16.3,
     highlight: 'Yan R',
-    coFirst: ['Yan R', 'Qi M', 'Zhang P'],
     license: 'CC BY 4.0',
-    note: { zh: '共同第一作者（排名第一）', en: 'Co-first author (first in order)' },
     figure: '/images/figures/2024-nsr.webp',
     figureAlt: {
       zh: 'ZCCHC8 介导 LINE1 转座子沉默的机制模型',
