@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro'
+import Publication from '../../components/Publication.astro'
+import { ui, type Lang } from '../../data/i18n'
+import { profile } from '../../data/profile'
+import { publications } from '../../data/publications'
+
+interface Props {
+  lang: Lang
+}
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'zh' } }, { params: { lang: 'en' } }]
+}
+
+const lang = Astro.params.lang as Lang
+const t = ui[lang]
+
+const byYear = new Map<number, typeof publications>()
+for (const pub of publications) {
+  const list = byYear.get(pub.year) ?? []
+  list.push(pub)
+  byYear.set(pub.year, list)
+}
+const years = [...byYear.keys()].sort((a, b) => b - a)
+
+const title = lang === 'zh' ? `论文 · ${profile.name.zh}` : `Publications · ${profile.name.en}`
+---
+
+<Base
+  lang={lang}
+  title={title}
+  path="/publications/"
+  description={lang === 'zh' ? '颜如霜的学术论文列表，含 DOI 与期刊信息。' : 'Peer-reviewed publications by Rushuang Yan, with DOIs.'}
+>
+  <section class="hero" style="padding-bottom:0">
+    <h1 style="font-size:clamp(1.7rem,4vw,2.2rem)">{t.sections.allPublications}</h1>
+    <p class="muted" style="margin-top:0.8rem">
+      {lang === 'zh'
+        ? `共 ${publications.length} 篇，按发表年份排列；姓名加粗为本人。`
+        : `${publications.length} peer-reviewed papers, newest first; my name is in bold.`}
+    </p>
+  </section>
+
+  {years.map((year) => (
+    <section class="section">
+      <h2 class="section-label">{year}</h2>
+      {byYear.get(year)!.map((pub) => <Publication pub={pub} lang={lang} />)}
+    </section>
+  ))}
+</Base>

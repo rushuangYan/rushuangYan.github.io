@@ -1,0 +1,47 @@
+---
+import { ui, type Lang } from '../data/i18n'
+import { profile } from '../data/profile'
+
+interface Props {
+  lang: Lang
+  path?: string
+}
+
+const { lang, path = '' } = Astro.props
+const t = ui[lang]
+const other: Lang = lang === 'zh' ? 'en' : 'zh'
+const norm = path.replace(/^\/+|\/+$/g, '')
+
+const items = [
+  { key: 'home', href: `/${lang}/`, match: '' },
+  { key: 'cv', href: `/${lang}/cv/`, match: 'cv' },
+  { key: 'publications', href: `/${lang}/publications/`, match: 'publications' },
+  { key: 'blog', href: `/${lang}/blog/`, match: 'blog' },
+] as const
+
+const switchHref = `/${other}${path.startsWith('/') ? path : `/${path}`}`
+---
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href={`/${lang}/`} aria-label={t.nav.home}>
+      <span class="brand-name">{profile.name[lang]}</span>
+      <span class="brand-latin">{profile.name.en}</span>
+    </a>
+
+    <nav class="nav" aria-label={t.nav.home}>
+      {items.map((item) => (
+        <a href={item.href} aria-current={norm === item.match ? 'page' : undefined}>
+          {t.nav[item.key]}
+        </a>
+      ))}
+    </nav>
+
+    <div class="controls">
+      <a href={switchHref} hreflang={other === 'zh' ? 'zh-CN' : 'en'} aria-label={t.labels.language}>
+        {lang === 'zh' ? 'EN' : '中文'}
+      </a>
+      <button id="theme-toggle" type="button" aria-label="Toggle dark mode">☾</button>
+    </div>
+  </div>
+</header>

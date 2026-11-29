@@ -1,0 +1,35 @@
+---
+// 根路径：按浏览器语言跳转，默认中文。
+const site = Astro.site ?? new URL('https://rushuangyan.github.io')
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>颜如霜 · Rushuang Yan</title>
+    <link rel="canonical" href={new URL('/zh/', site).href} />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content="0; url=/zh/" />
+    <script is:inline>
+      (() => {
+        const lang = (navigator.language || 'zh').toLowerCase()
+        const target = lang.startsWith('zh') ? '/zh/' : '/en/'
+        location.replace(target)
+      })()
+    </script>
+    <style>
+      body {
+        font-family: -apple-system, "PingFang SC", sans-serif;
+        padding: 4rem 1.5rem;
+        color: #333;
+      }
+      a {
+        color: #1d5a8a;
+      }
+    </style>
+  </head>
+  <body>
+    <p>正在跳转… <a href="/zh/">中文</a> · <a href="/en/">English</a></p>
+  </body>
+</html>

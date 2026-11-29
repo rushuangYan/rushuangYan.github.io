@@ -1,0 +1,32 @@
+---
+import { ui, type Lang } from '../data/i18n'
+import type { Publication } from '../data/publications'
+import { citation } from '../data/publications'
+
+interface Props {
+  pub: Publication
+  lang: Lang
+}
+
+const { pub, lang } = Astro.props
+const t = ui[lang]
+---
+
+<article class="pub">
+  <h3 class="pub-title">{pub.title}</h3>
+  <p class="pub-authors">
+    {pub.authors.map((author, index) => (
+      <>
+        {index > 0 && ', '}
+        {author === pub.highlight ? <strong>{author}</strong> : author}
+      </>
+    ))}
+  </p>
+  <div class="pub-meta">
+    <span class="pub-journal">{pub.journal}</span>
+    <span>{citation(pub).replace(pub.journal, '').trim()}</span>
+    {pub.impactFactor && <span class="badge">{t.labels.if} {pub.impactFactor}</span>}
+    {pub.coFirst && <span class="badge badge-accent">{pub.note?.[lang] ?? t.labels.coFirst}</span>}
+    <a href={`https://doi.org/${pub.doi}`} rel="noopener">DOI {pub.doi}</a>
+  </div>
+</article>

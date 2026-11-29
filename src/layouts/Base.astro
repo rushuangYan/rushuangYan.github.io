@@ -1,0 +1,80 @@
+---
+import '../styles/global.css'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import { ui, type Lang } from '../data/i18n'
+
+interface Props {
+  lang: Lang
+  title: string
+  description?: string
+  path?: string
+  noIndex?: boolean
+}
+
+const { lang, title, description, path = '', noIndex = false } = Astro.props
+const t = ui[lang]
+const other: Lang = lang === 'zh' ? 'en' : 'zh'
+const site = Astro.site ?? new URL('https://rushuangyan.github.io')
+const canonical = new URL(`/${lang}${path}`, site)
+const alternate = new URL(`/${other}${path}`, site)
+const desc = description || t.siteDescription
+---
+
+<!doctype html>
+<html lang={t.htmlLang} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    {noIndex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical.href} />
+    <link rel="alternate" hreflang={t.htmlLang} href={canonical.href} />
+    <link rel="alternate" hreflang={ui[other].htmlLang} href={alternate.href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(`/zh${path}`, site).href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`RSS · ${lang}`} href={`/${lang}/rss.xml`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:site_name" content={t.siteTitle} />
+    <meta name="twitter:card" content="summary" />
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme')
+          const dark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          document.documentElement.dataset.theme = stored || (dark ? 'dark' : 'light')
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <Header lang={lang} path={path} />
+    <main id="main" class="container">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script is:inline>
+      (() => {
+        const btn = document.getElementById('theme-toggle')
+        if (!btn) return
+        const sync = () => {
+          btn.textContent = document.documentElement.dataset.theme === 'dark' ? '☀' : '☾'
+        }
+        sync()
+        btn.addEventListener('click', () => {
+          const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+          document.documentElement.dataset.theme = next
+          try {
+            localStorage.setItem('theme', next)
+          } catch (e) {}
+          sync()
+        })
+      })()
+    </script>
+  </body>
+</html>

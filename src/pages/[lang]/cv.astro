@@ -1,0 +1,116 @@
+---
+import Base from '../../layouts/Base.astro'
+import { ui, type Lang } from '../../data/i18n'
+import { profile, positions, education, grants, links } from '../../data/profile'
+import { publications } from '../../data/publications'
+
+interface Props {
+  lang: Lang
+}
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'zh' } }, { params: { lang: 'en' } }]
+}
+
+const lang = Astro.params.lang as Lang
+const t = ui[lang]
+
+const range = (from: string, to: string) => `${from} — ${to}`
+const sep = lang === 'zh' ? '，' : ', '
+const title = lang === 'zh' ? `简历 · ${profile.name.zh}` : `CV · ${profile.name.en}`
+---
+
+<Base
+  lang={lang}
+  title={title}
+  path="/cv/"
+  description={lang === 'zh' ? '颜如霜的个人简历：教育经历、工作经历、基金与荣誉、代表论文。' : 'Curriculum vitae of Rushuang Yan: positions, education, grants and publications.'}
+>
+  <div class="cv-header" style="padding-top:3rem">
+    <h1>{profile.name[lang]}</h1>
+    <div class="cv-sub">{profile.title[lang]} · {profile.affiliation[lang]}</div>
+    <div class="cv-contact">
+      <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      {links.filter((l) => typeof l.label === 'string').map((l) => (
+        <> · <a href={l.href} rel="noopener">{l.label}</a></>
+      ))}
+    </div>
+    <div class="cv-actions">
+      <button class="button" type="button" onclick="window.print()">{t.labels.print}</button>
+      <a class="button" href={`/${lang}/publications/`}>{t.sections.allPublications}</a>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2 class="section-label">{t.sections.about}</h2>
+    <div class="prose">
+      {profile.bio[lang].map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-label">{t.sections.research}</h2>
+    <ul class="list-plain">
+      {profile.interests[lang].map((item) => <li>{item}</li>)}
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2 class="section-label">{t.sections.positions}</h2>
+    <ul class="timeline">
+      {positions.map((entry) => (
+        <li>
+          <div class="timeline-when">{range(entry.from, entry.to)}</div>
+          <div class="timeline-what">
+            <strong>{entry.role[lang]}</strong>
+            <span> · {entry.org[lang]}{entry.unit ? `${sep}${entry.unit[lang]}` : ''}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2 class="section-label">{t.sections.education}</h2>
+    <ul class="timeline">
+      {education.map((entry) => (
+        <li>
+          <div class="timeline-when">{range(entry.from, entry.to)}</div>
+          <div class="timeline-what">
+            <strong>{entry.role[lang]}</strong>
+            <span> · {entry.org[lang]}{entry.unit ? `${sep}${entry.unit[lang]}` : ''}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2 class="section-label">{t.sections.grants}</h2>
+    <ul class="timeline">
+      {grants.map((grant) => (
+        <li>
+          <div class="timeline-when">{grant.year}</div>
+          <div class="timeline-what">{grant.text[lang]}</div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2 class="section-label">{t.sections.selected}</h2>
+    <ul class="list-plain">
+      {publications.map((pub) => (
+        <li>
+          {pub.authors.map((a, i) => (
+            <>{i > 0 && ', '}{a === pub.highlight ? <strong>{a}</strong> : a}</>
+          ))}
+          {'. '}
+          {pub.title}. <em>{pub.journal}</em> {pub.year}.
+          {' '}
+          <a href={`https://doi.org/${pub.doi}`} rel="noopener">DOI</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

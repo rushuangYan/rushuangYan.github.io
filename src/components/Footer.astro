@@ -1,0 +1,24 @@
+---
+import { ui, type Lang } from '../data/i18n'
+import { profile } from '../data/profile'
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const t = ui[lang]
+const year = new Date().getFullYear()
+const repo = 'https://github.com/rushuangYan/rushuangYan.github.io'
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© {year} {profile.name[lang]} · {t.footer.built}</span>
+    <span>
+      <a href={repo} rel="noopener">{t.footer.source}</a>
+      <span aria-hidden="true"> · </span>
+      <a href={`/${lang}/rss.xml`}>{t.footer.rss}</a>
+    </span>
+  </div>
+</footer>
