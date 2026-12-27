@@ -74,7 +74,7 @@ export ASTRO_TELEMETRY_DISABLED=1
 
 推到 `main` 后 GitHub Actions 自动构建，Pages 需要设置为 **Source: GitHub Actions**（已通过 API 开通）。
 
-本机直连 github.com 不通，需要走本机代理（Clash / Mihomo 默认 7890 端口）。仓库根目录的 `scripts/env.sh` 就是这三行环境变量：
+网络：直连 github.com 可用时不需要任何代理。若某天直连不通，可以 `source scripts/env.sh` 走本机代理（Clash / Mihomo 默认 7890 端口）：
 
 ```bash
 source scripts/env.sh
@@ -83,16 +83,15 @@ source scripts/env.sh
 #    export all_proxy=socks5://127.0.0.1:7890
 ```
 
-git 的全局配置里也写了 `http.proxy = http://127.0.0.1:7890`，所以**代理软件关掉时 push 会失败**；长期不用代理可执行：
+如果 git 全局仍留着旧的代理配置而代理软件没开，push 会报连接失败，清除即可：
 
 ```bash
 git config --global --unset http.proxy
 git config --global --unset https.proxy
 ```
 
-## 隐私约定
+## 素材与发布
 
-- 公开页面只放同济邮箱 `yanrushuang@tongji.edu.cn`，不放手机号与住址。
 - 简历 PDF / Word 原文不入库（`.gitignore` 已排除）。
 - 论文只放 DOI 与期刊链接，不放 PDF 文件（`license` 字段保留，供以后决定是否托管 OA 版）。
 - 论文机制图放在 `public/images/figures/`，路径写在 `publications.ts` 的 `figure` 字段。
